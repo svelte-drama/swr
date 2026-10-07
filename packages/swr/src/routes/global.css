@@ -1,0 +1,20 @@
+html {
+	font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family:
+		Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif;
+}
+input,
+textarea {
+	padding: 0.5em;
+}
+textarea {
+	height: 3lh;
+	width: 40ch;
+}

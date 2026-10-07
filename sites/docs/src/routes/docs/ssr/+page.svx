@@ -1,0 +1,17 @@
+---
+title: SSR
+---
+
+Server-side rendering is only supported in conjunction with SvelteKit.  To enable SSR, you must add this call to your `src/hooks.svelte.js` file.  See [SvelteKit documentation](https://svelte.dev/docs/kit/hooks) for more information about hooks.
+
+```ts
+import { enableSSR } from "@svelte-drama/swr/server"
+
+enableSSR()
+```
+
+There is no additional configuration or options required.
+
+## Limitations
+
+While rendering on the server, a new cache is created within each request to SvelteKit.  This is to avoid accidental cache pollution, where the information from multiple different users could be written to a single cache.  Information will be deduplicated within a request, but each new request will start with its own empty cache.
