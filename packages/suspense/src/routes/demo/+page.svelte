@@ -8,17 +8,23 @@ function sleep(timer: number) {
 
 <main>
 	<h2>Without SuspenseList</h2>
-	{@render items()}
+	<div data-id="independent">
+		{@render items()}
+	</div>
 
 	<h2>With SuspsenseList</h2>
-	<SuspenseList>
-		{@render items()}
-	</SuspenseList>
+	<div data-id="list">
+		<SuspenseList>
+			{@render items()}
+		</SuspenseList>
+	</div>
 
 	<h2>SuspenseList /w Collapse</h2>
-	<SuspenseList collapse>
-		{@render items()}
-	</SuspenseList>
+	<div data-id="collapse">
+		<SuspenseList collapse>
+			{@render items()}
+		</SuspenseList>
+	</div>
 </main>
 
 {#snippet items()}

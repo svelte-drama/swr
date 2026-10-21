@@ -1,7 +1,7 @@
 import { createContext } from 'svelte'
 
 type RegistrationFn = () => {
-	siblings: Promise<void>
+	siblings: Promise<void> | null
 	resolve(): void
 	showLoading(): boolean
 }

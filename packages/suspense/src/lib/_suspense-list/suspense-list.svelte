@@ -8,13 +8,14 @@ interface Props {
 }
 let { collapse = false, children }: Props = $props()
 
-let previous: Promise<void> = Promise.resolve()
+let previous: Promise<void> | null = null
 
 function register() {
 	const siblings = previous
 
-	let show_loading = $state(!collapse)
-	if (collapse) {
+	// The first item has no siblings to wait on, so it shows loading immediately (including during SSR)
+	let show_loading = $state(!collapse || !previous)
+	if (collapse && previous) {
 		previous.then(() => {
 			show_loading = true
 		})
@@ -22,7 +23,7 @@ function register() {
 
 	const { promise, resolve } = Promise.withResolvers<void>()
 	onDestroy(() => {
-		previous.then(() => resolve)
+		previous?.then(() => resolve)
 	})
 	previous = promise
 

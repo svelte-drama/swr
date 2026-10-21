@@ -10,5 +10,5 @@
 		"skipLibCheck": true,
 		"target": "es2022"
 	},
-	"include": ["src", "vite.config.js"]
+	"include": ["src", "vite.config.js", "playwright.config.ts"]
 }

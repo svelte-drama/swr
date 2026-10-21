@@ -7,9 +7,13 @@
 	"sideEffects": false,
 	"scripts": {
 		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
 		"package": "svelte-kit sync && svelte-package && publint",
 		"prepublishOnly": "npm run package",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "playwright install && playwright test",
+		"test:ui": "playwright install && playwright test --ui"
 	},
 	"exports": {
 		".": {
@@ -27,6 +31,7 @@
 		"svelte": "^5.36.0"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.60.0",
 		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/kit": "^3.1.0",
 		"@sveltejs/package": "^3.0.1",
