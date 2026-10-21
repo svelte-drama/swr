@@ -1,5 +1,5 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
     "forceConsistentCasingInFileNames": true,
     "moduleResolution": "Bundler",
@@ -9,5 +9,6 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "target": "es2022"
-  }
+  },
+  "include": ["src", "vite.config.js"]
 }

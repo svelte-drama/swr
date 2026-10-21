@@ -1,13 +1,9 @@
 <script>
-import { SuspenseList } from '$lib'
+import { SuspenseList } from '#lib'
 import Grid from './grid.svelte'
 import Selector from './selector.svelte'
 
 let mode = $state('without')
-
-function onload() {
-  console.log('All apples loaded')
-}
 </script>
 
 <h1>{'<SuspenseList> Demo'}</h1>
@@ -18,12 +14,12 @@ function onload() {
   <Grid />
 {/if}
 {#if mode === 'with'}
-  <SuspenseList {onload}>
+  <SuspenseList>
     <Grid />
   </SuspenseList>
 {/if}
 {#if mode === 'collapse'}
-  <SuspenseList collapse {onload}>
+  <SuspenseList collapse>
     <Grid />
   </SuspenseList>
 {/if}

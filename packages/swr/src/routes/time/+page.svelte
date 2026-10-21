@@ -1,7 +1,7 @@
 <script lang="ts">
 import { browser } from '$app/env'
-import Title from '$components/title.svelte'
-import { clearAll, swr } from '$lib'
+import Title from '#components/title.svelte'
+import { clearAll, swr } from '#lib'
 
 const Time = swr({
 	name: 'time',

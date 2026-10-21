@@ -1,5 +1,3 @@
-import { text } from '@sveltejs/kit'
-
 export function GET() {
-	return text(Date.now().toString())
+	return new Response(Date.now().toString())
 }

@@ -1,7 +1,7 @@
-import type { CacheEntry } from '$lib/cache-entry.svelte'
-import { clearAllCells, getCell, getCellMap } from '$lib/cell'
-import type { Key, ModelName } from '$lib/types'
-import { IS_BROWSER } from '$lib/util/is-browser'
+import type { CacheEntry } from '#lib/cache-entry.svelte.js'
+import { clearAllCells, getCell, getCellMap } from '#lib/cell/index.js'
+import type { Key, ModelName } from '#lib/types.js'
+import { IS_BROWSER } from '#lib/util/is-browser.js'
 import { createChannel } from './channel'
 import { createIndexedDB } from './indexed-db'
 

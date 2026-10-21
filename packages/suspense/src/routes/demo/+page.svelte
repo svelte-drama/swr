@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Suspense, SuspenseList } from '$lib'
+import { Suspense, SuspenseList } from '#lib'
 
 function sleep(timer: number) {
   return new Promise(resolve => setTimeout(resolve, timer * 800))

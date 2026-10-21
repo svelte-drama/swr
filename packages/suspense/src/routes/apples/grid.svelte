@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Suspense } from '$lib'
+import { Suspense } from '#lib'
 import Apple from './apple.svelte'
 </script>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Suspense, SuspenseList } from '$lib'
+import { Suspense, SuspenseList } from '#lib'
 import AlbumSkeleton from './album-skeleton.svelte'
 import Album, { type Album as AlbumType } from './album.svelte'
 

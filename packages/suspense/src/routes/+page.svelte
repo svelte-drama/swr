@@ -10,7 +10,4 @@
   <li>
     <a href="/demo">Demo</a>
   </li>
-  <li>
-    <a href="/load-events">Load Events</a>
-  </li>
 </ul>

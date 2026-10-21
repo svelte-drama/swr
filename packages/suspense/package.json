@@ -9,7 +9,6 @@
   "scripts": {
     "dev": "vite dev",
     "package": "svelte-kit sync && svelte-package && publint",
-    "prepare": "husky",
     "prepublishOnly": "npm run package",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "format": "prettier --plugin prettier-plugin-svelte --write ."
@@ -30,21 +29,20 @@
     "svelte": "^5.36.0"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^7.0.1",
-    "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/package": "^2.5.8",
-    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@sveltejs/adapter-auto": "^8.0.0",
+    "@sveltejs/kit": "^3.1.0",
+    "@sveltejs/package": "^3.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "cross-spawn": "^7.0.6",
-    "husky": "^9.1.7",
     "prettier": "^3.9.10",
     "prettier-plugin-svelte": "^3.5.2",
     "publint": "^0.3.25",
     "svelte": "^5.57.2",
     "svelte-check": "^4.7.7",
     "tslib": "^2.8.1",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.7"
+    "typescript": "^6.0.3",
+    "vite": "^8.3.2"
   },
   "repository": {
     "type": "git",
@@ -56,5 +54,9 @@
     "suspense"
   ],
   "svelte": "./dist/index.js",
-  "types": "./dist/index.d.ts"
+  "types": "./dist/index.d.ts",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  }
 }

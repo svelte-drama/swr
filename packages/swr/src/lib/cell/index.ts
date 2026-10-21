@@ -1,8 +1,8 @@
 import { SvelteMap } from 'svelte/reactivity'
 import type { Key, ModelName } from '../types'
 import { Cell } from './cell.svelte'
-import { getOrInsert } from '$lib/util/get-or-insert'
-import { getRequestContext } from '$lib/kit/isomorphic'
+import { getOrInsert } from '#lib/util/get-or-insert.js'
+import { getRequestContext } from '#lib/kit/isomorphic.js'
 
 type CellByModel = Map<ModelName, SvelteMap<Key, Cell<any>>>
 const cells = new WeakMap<object, CellByModel>()

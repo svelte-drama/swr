@@ -1,7 +1,7 @@
-import { createCacheEntry, type CacheEntry } from '$lib/cache-entry.svelte'
-import { DB } from '$lib/db'
-import { lock } from '$lib/lock'
-import type { Key, MaybePromise, ModelName } from '$lib/types'
+import { createCacheEntry, type CacheEntry } from '#lib/cache-entry.svelte.js'
+import { DB } from '#lib/db/index.js'
+import { lock } from '#lib/lock.js'
+import type { Key, MaybePromise, ModelName } from '#lib/types.js'
 import { tick, untrack } from 'svelte'
 
 export const UNINITIALIZED = 0

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { getSuspenseListContext } from "$lib/_suspense-list/context"
+import { getSuspenseListContext } from "../_suspense-list/context.js"
 import { onMount, tick } from "svelte"
 import type { SvelteHTMLElements } from "svelte/elements";
 

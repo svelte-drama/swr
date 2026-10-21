@@ -1,4 +1,4 @@
-import type { CacheEntry } from '$lib/cache-entry.svelte'
+import type { CacheEntry } from '#lib/cache-entry.svelte.js'
 import { SWR_VERSION, type Key, type ModelName } from '../types'
 import { on } from 'svelte/events'
 

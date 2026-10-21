@@ -1,4 +1,4 @@
-import { SWR_VERSION, type CacheKey, type Key, type ModelName } from '$lib/types'
+import { SWR_VERSION, type CacheKey, type Key, type ModelName } from '#lib/types.js'
 
 export function getKey(id: any) {
 	if (id === undefined) {

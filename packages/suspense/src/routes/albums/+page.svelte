@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Suspense } from '$lib'
+import { Suspense } from '#lib'
 import AlbumList from './album-list.svelte'
 import Loading from './loading.svelte'
 import PageLayout from './page-layout.svelte'

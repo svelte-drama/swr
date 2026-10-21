@@ -1,6 +1,6 @@
 <script lang="ts">
-import Title from "$components/title.svelte"
-import { swr } from "$lib"
+import Title from "#components/title.svelte"
+import { swr } from "#lib"
 
 const Key = swr({
   name: "key",

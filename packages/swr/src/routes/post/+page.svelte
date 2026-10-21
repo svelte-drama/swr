@@ -1,7 +1,7 @@
 <script lang="ts">
-import PoweredBy from '$components/powered-by.svelte'
-import Title from '$components/title.svelte'
-import { swr } from '$lib'
+import PoweredBy from '#components/powered-by.svelte'
+import Title from '#components/title.svelte'
+import { swr } from '#lib'
 
 const sleep = () => new Promise((resolve) => setTimeout(resolve, 1000))
 

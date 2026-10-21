@@ -1,6 +1,6 @@
-import type { CacheEntry } from '$lib/cache-entry.svelte'
-import { pageWasReloaded } from '$lib/util/refresh'
-import { type Key, type ModelName, SWR_VERSION } from '$lib/types'
+import type { CacheEntry } from '#lib/cache-entry.svelte.js'
+import { pageWasReloaded } from '#lib/util/refresh.js'
+import { type Key, type ModelName, SWR_VERSION } from '#lib/types.js'
 
 const DATABASE_NAME = `$$SWR.${SWR_VERSION}`
 const STORE_NAME = 'cache'
