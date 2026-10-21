@@ -29,11 +29,11 @@ export class Cell<T> {
 	}
 
 	async background(check: () => boolean, fn: () => Promise<CacheEntry<T>>) {
-    this.#execute({
-      check,
-      fn,
-      persist: false
-    })
+		this.#execute({
+			check,
+			fn,
+			persist: false,
+		})
 	}
 
 	async optimistic(value: T, fn: () => MaybePromise<T | void>) {
@@ -52,14 +52,14 @@ export class Cell<T> {
 	}
 
 	async run(fn: () => Promise<T>) {
-    return this.#execute({
-      check: () => true,
-      async fn() {
-        const data = await fn()
-        return createCacheEntry(data)
-      },
-      persist: true
-    }) as Promise<T>
+		return this.#execute({
+			check: () => true,
+			async fn() {
+				const data = await fn()
+				return createCacheEntry(data)
+			},
+			persist: true,
+		}) as Promise<T>
 	}
 
 	set(entry: CacheEntry<T>) {
@@ -69,10 +69,18 @@ export class Cell<T> {
 		this.updated = entry.updated
 	}
 
-  #execute({ check, fn, persist }: { check: () => boolean, fn: () => Promise<CacheEntry<T>>, persist: boolean }) {
+	#execute({
+		check,
+		fn,
+		persist,
+	}: {
+		check: () => boolean
+		fn: () => Promise<CacheEntry<T>>
+		persist: boolean
+	}) {
 		if (!check()) return
 
-    const { model, key } = this
+		const { model, key } = this
 		const { resolve, reject, promise } = Promise.withResolvers<void>()
 		this.#latest.push(resolve)
 		if (!this.promise) {
@@ -83,12 +91,12 @@ export class Cell<T> {
 			{
 				model,
 				key,
-				steal: persist
+				steal: persist,
 			},
 			async () => {
 				if (!check()) return
 
-        return fn()
+				return fn()
 					.then(async (entry) => {
 						await untrack(async () => {
 							const index = this.#latest.indexOf(resolve)
@@ -96,9 +104,9 @@ export class Cell<T> {
 							this.#latest.splice(0, index + 1).forEach((r) => r())
 
 							this.set(entry)
-              if (persist) {
-  							await DB.persist(model, key, entry)
-              }
+							if (persist) {
+								await DB.persist(model, key, entry)
+							}
 						})
 						return entry.data
 					})
@@ -115,5 +123,5 @@ export class Cell<T> {
 					})
 			},
 		)
-  }
+	}
 }

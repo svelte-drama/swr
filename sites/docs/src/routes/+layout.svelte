@@ -1,8 +1,8 @@
 <script lang="ts">
-import favicon from '#lib/assets/favicon.svg';
+import favicon from '#lib/assets/favicon.svg'
 import './global.css'
 
-let { children } = $props();
+let { children } = $props()
 </script>
 
 <svelte:head>

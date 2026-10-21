@@ -4,21 +4,21 @@
 
 <style>
 div {
-  background: #f6f6fa;
+	background: #f6f6fa;
 }
 .img {
-  height: 170px;
-  width: 170px;
+	height: 170px;
+	width: 170px;
 }
 .artist,
 .title {
-  height: 0.9em;
-  margin-top: 0.3em;
+	height: 0.9em;
+	margin-top: 0.3em;
 }
 .title {
-  width: 90%;
+	width: 90%;
 }
 .artist {
-  width: 60%;
+	width: 60%;
 }
 </style>

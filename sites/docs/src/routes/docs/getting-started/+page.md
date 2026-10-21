@@ -2,7 +2,7 @@
 title: Getting Started
 ---
 
-**@svelte-drama/swr** deduplicates requests across both components and different browser tabs.  It implements a "stale-while-revalidate" strategy, so data is immediately available while updates are performed in the background.
+**@svelte-drama/swr** deduplicates requests across both components and different browser tabs. It implements a "stale-while-revalidate" strategy, so data is immediately available while updates are performed in the background.
 
 ## Installation
 
@@ -16,17 +16,17 @@ npm install --save @svelte-drama/swr
 import { swr } from '@svelte-drama/swr'
 
 const Model = swr({
-  name: "model-name",
-  async fetcher(id: number) {
-    const request = await fetch(`/your-api/${id}`)
-    return request.text()
-  }
+	name: 'model-name',
+	async fetcher(id: number) {
+		const request = await fetch(`/your-api/${id}`)
+		return request.text()
+	},
 })
 ```
 
-`name` uniquely identifies a model.  Models sharing a name also share a cache.
+`name` uniquely identifies a model. Models sharing a name also share a cache.
 
-`fetcher` can be any function that accepts a single argument (string, number, array, or object) and returns your data.  That argument is JSON serialized and used as a cache key.
+`fetcher` can be any function that accepts a single argument (string, number, array, or object) and returns your data. That argument is JSON serialized and used as a cache key.
 
 ## Fetching
 
@@ -54,4 +54,4 @@ To perform an optimistic update:
 Model.update(id, new_data, yourUpdateFunc)
 ```
 
-The value will be updated immediately. However, this is not persisted to the cache or broadcast to other tabs until `yourUpdateFunc` resolves.  If `yourUpdateFunc` errors, then the value will automatically be reverted.
+The value will be updated immediately. However, this is not persisted to the cache or broadcast to other tabs until `yourUpdateFunc` resolves. If `yourUpdateFunc` errors, then the value will automatically be reverted.

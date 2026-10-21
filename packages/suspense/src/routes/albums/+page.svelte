@@ -6,23 +6,23 @@ import PageLayout from './page-layout.svelte'
 </script>
 
 <PageLayout>
-  <Suspense>
-    <AlbumList />
+	<Suspense>
+		<AlbumList />
 
-    {#snippet pending()}
-      <Loading />
-    {/snippet}
+		{#snippet pending()}
+			<Loading />
+		{/snippet}
 
-    {#snippet failed()}
-      <p>Error!</p>
-    {/snippet}
-  </Suspense>
+		{#snippet failed()}
+			<p>Error!</p>
+		{/snippet}
+	</Suspense>
 </PageLayout>
 
 <style>
 :global(body) {
-  color: #333;
-  font-family: sans-serif;
-  margin: 0;
+	color: #333;
+	font-family: sans-serif;
+	margin: 0;
 }
 </style>

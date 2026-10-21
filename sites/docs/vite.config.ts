@@ -1,30 +1,32 @@
-import { escapeSvelte, mdsvex } from 'mdsvex';
+import { escapeSvelte, mdsvex } from 'mdsvex'
 import { join } from 'path'
-import adapter from '@sveltejs/adapter-auto';
-import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import adapter from '@sveltejs/adapter-auto'
+import { sveltekit } from '@sveltejs/kit/vite'
+import { defineConfig } from 'vite'
 import { codeToHtml } from 'shiki'
 
 export default defineConfig({
 	plugins: [
 		sveltekit({
 			compilerOptions: {
-				experimental: { async : true }
+				experimental: { async: true },
 			},
 
 			adapter: adapter(),
-			preprocess: [mdsvex({
-				extensions: ['.svx', '.md'],
-				highlight: {
-					async highlighter(code, lang = 'text') {
-						const html = await codeToHtml(code, { lang, theme: 'github-dark' })
-						return `{@html \`${escapeSvelte(html)}\` }`;
-					}
-				},
-				layout: join(import.meta.dirname, "./src/lib/markdown-layout.svelte"),
-				layoutPropForwarding: "runes"
-			})],
-			extensions: ['.svelte', '.svx', '.md']
-		})
-	]
-});
+			preprocess: [
+				mdsvex({
+					extensions: ['.svx', '.md'],
+					highlight: {
+						async highlighter(code, lang = 'text') {
+							const html = await codeToHtml(code, { lang, theme: 'github-dark' })
+							return `{@html \`${escapeSvelte(html)}\` }`
+						},
+					},
+					layout: join(import.meta.dirname, './src/lib/markdown-layout.svelte'),
+					layoutPropForwarding: 'runes',
+				}),
+			],
+			extensions: ['.svelte', '.svx', '.md'],
+		}),
+	],
+})

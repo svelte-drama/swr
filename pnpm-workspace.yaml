@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+  - sites/*
+
+allowBuilds:
+  esbuild: false

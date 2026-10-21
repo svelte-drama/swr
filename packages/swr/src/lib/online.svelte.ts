@@ -1,11 +1,11 @@
-import { on } from "svelte/events"
+import { on } from 'svelte/events'
 
 let version = $state(0)
 
 export function trackIsOnline() {
-  version
+	version
 }
 
 if (typeof window !== 'undefined') {
-  on(window, 'online', () => version++)
+	on(window, 'online', () => version++)
 }

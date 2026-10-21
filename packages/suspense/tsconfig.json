@@ -1,14 +1,14 @@
 {
-  "extends": "$app/tsconfig",
-  "compilerOptions": {
-    "forceConsistentCasingInFileNames": true,
-    "moduleResolution": "Bundler",
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "strictNullChecks": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "target": "es2022"
-  },
-  "include": ["src", "vite.config.js"]
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"forceConsistentCasingInFileNames": true,
+		"moduleResolution": "Bundler",
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"strictNullChecks": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"target": "es2022"
+	},
+	"include": ["src", "vite.config.js"]
 }

@@ -6,4 +6,4 @@ bun.lock
 bun.lockb
 
 # Miscellaneous
-/static/
+static/

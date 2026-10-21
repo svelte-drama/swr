@@ -1,0 +1,15 @@
+{
+	"name": "svelte-drama",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.5.1",
+	"scripts": {
+		"check": "pnpm -r check",
+		"format": "prettier --write .",
+		"lint": "prettier --check ."
+	},
+	"devDependencies": {
+		"prettier": "^3.9.10",
+		"prettier-plugin-svelte": "^4.1.1"
+	}
+}

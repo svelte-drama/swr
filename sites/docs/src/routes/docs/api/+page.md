@@ -10,28 +10,28 @@ Creates a new Model object. `ID` must be JSON serializable and `DATA` must be el
 
 #### `name: string`
 
-A name for this model.  All models with the same name share a cache.
+A name for this model. All models with the same name share a cache.
 
 #### `fetcher: (id: ID) => MaybePromise<DATA>`
 
-Your function for retrieving data.  Use any library or method you like.
+Your function for retrieving data. Use any library or method you like.
 
 > 💡 **Tip**  
 > `ID` can be anything that is JSON serializable: a `string`, `number`, `array`, or `object`. Objects will automatically be sorted so that `{ foo: 1, bar: 2 }` and `{ bar: 2, foo: 1 }` are equivalent.
 
 #### `maxAge?: number`
 
-Maximum time in milliseconds before data is considered stale.  If data is stale, calling `get` will immediately return any cached data and then perform a background update.
+Maximum time in milliseconds before data is considered stale. If data is stale, calling `get` will immediately return any cached data and then perform a background update.
 
 ## Model\<ID, DATA\>
 
 ### `Model.clear() => Promise<void>`
 
-Removes all data for this model from cache.  Note that active subscribers will cause data to be immediately refetched.
+Removes all data for this model from cache. Note that active subscribers will cause data to be immediately refetched.
 
 ### `Model.delete(id: ID) => Promise<void>`
 
-Removes data for a specific id from cache.  Note that active subscribers will cause data to be immediately refetched.
+Removes data for a specific id from cache. Note that active subscribers will cause data to be immediately refetched.
 
 ### `Model.keys() => Promise<ID[]>`
 
@@ -39,7 +39,7 @@ Returns all ids that are currently in cache for this model.
 
 ### `Model.get(id: ID) => Promise<DATA> & Resource<DATA>`
 
-Return cached data if available, otherwise performs a new fetch.  If the cached data is currently stale, a new fetch is performed in the background.
+Return cached data if available, otherwise performs a new fetch. If the cached data is currently stale, a new fetch is performed in the background.
 
 ### `Model.refresh(id: ID) => Promise<DATA>`
 
@@ -51,19 +51,19 @@ Sets data
 
 ### `Model.update(id: ID, data: DATA, fn: () => Promise<DATA | void>) => Promise<DATA>`
 
-Performs an optimistic update.  The updated data will be displayed immediately, but will not be persisted to cache until `fn` resolves.  If `fn` errors, the update will be rolled back.
+Performs an optimistic update. The updated data will be displayed immediately, but will not be persisted to cache until `fn` resolves. If `fn` errors, the update will be rolled back.
 
 ## Resource\<DATA\>
 
-Resource objects can be treated as promises.  `then`, `catch`, and `finally` all work as expected.  Additionally, reactive properties are exposed for non-async work.
+Resource objects can be treated as promises. `then`, `catch`, and `finally` all work as expected. Additionally, reactive properties are exposed for non-async work.
 
 ### `Resource.current: DATA | undefined`
 
-The data from the most recent successful request.  It will be `undefined` while initially loading data. 
+The data from the most recent successful request. It will be `undefined` while initially loading data.
 
 ### `Resource.error: any`
 
-If the most recent request resulted in an error, it will be preserved here.  
+If the most recent request resulted in an error, it will be preserved here.
 
 ### `Resource.loading: boolean`
 
@@ -79,7 +79,7 @@ For convenience, `Resource` provides an alias for every function on `Model` that
 ## clearAll() => Promise\<void\>
 
 ```ts
-import { clearAll } from "@svelte-drama/swr"
+import { clearAll } from '@svelte-drama/swr'
 clearAll()
 ```
 

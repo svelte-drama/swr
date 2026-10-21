@@ -11,21 +11,21 @@ let mode = $state('without')
 <Selector bind:mode />
 
 {#if mode === 'without'}
-  <Grid />
+	<Grid />
 {/if}
 {#if mode === 'with'}
-  <SuspenseList>
-    <Grid />
-  </SuspenseList>
+	<SuspenseList>
+		<Grid />
+	</SuspenseList>
 {/if}
 {#if mode === 'collapse'}
-  <SuspenseList collapse>
-    <Grid />
-  </SuspenseList>
+	<SuspenseList collapse>
+		<Grid />
+	</SuspenseList>
 {/if}
 
 <style>
 h1 {
-  text-align: center;
+	text-align: center;
 }
 </style>
