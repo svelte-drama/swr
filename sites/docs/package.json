@@ -2,6 +2,7 @@
 	"name": "my-app",
 	"private": true,
 	"version": "0.0.1",
+	"license": "0BSD",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
@@ -15,6 +16,7 @@
 		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
+		"@types/node": "^22.20.5",
 		"mdsvex": "^0.12.7",
 		"shiki": "^4.5.0",
 		"svelte": "^5.57.1",

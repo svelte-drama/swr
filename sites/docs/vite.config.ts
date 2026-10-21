@@ -18,7 +18,8 @@ export default defineConfig({
 					extensions: ['.svx', '.md'],
 					highlight: {
 						async highlighter(code, lang = 'text') {
-							const html = await codeToHtml(code, { lang, theme: 'github-dark' })
+							// mdsvex passes `null` (not `undefined`) for fences without a language
+							const html = await codeToHtml(code, { lang: lang ?? 'text', theme: 'github-dark' })
 							return `{@html \`${escapeSvelte(html)}\` }`
 						},
 					},

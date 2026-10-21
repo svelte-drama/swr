@@ -148,4 +148,4 @@ enableSSR()
 
 ## License
 
-MIT
+0BSD
