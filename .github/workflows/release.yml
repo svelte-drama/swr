@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to release (publishes the version in its package.json)
+        required: true
+        type: choice
+        options:
+          - swr
+          - suspense
+
+permissions:
+  contents: write # push the release tag
+  id-token: write # npm trusted publishing
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      PACKAGE_DIR: packages/${{ inputs.package }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Read package name and version
+        working-directory: ${{ env.PACKAGE_DIR }}
+        run: |
+          TAG=$(node -p "const p = require('./package.json'); p.name + '@' + p.version")
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "::error::$TAG is already tagged. Update the version in $PACKAGE_DIR/package.json first."
+            exit 1
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+
+      - run: pnpm --filter "./$PACKAGE_DIR" check
+
+      - name: Publish to npm
+        working-directory: ${{ env.PACKAGE_DIR }}
+        run: npm publish --access public
+
+      - name: Tag release
+        run: |
+          git tag "$TAG"
+          git push origin "refs/tags/$TAG"
