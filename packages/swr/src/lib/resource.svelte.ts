@@ -1,35 +1,25 @@
 import { tick } from 'svelte'
 import { getCell, getCellMap } from './cell/index.js'
-import type { Key, ModelName } from './types.js'
+import type { Key, ModelName, Resource } from './types.js'
 import { createCacheEntry } from './cache-entry.svelte.js'
 import { DB } from './db/index.js'
 import type { Cell } from './cell/cell.svelte.js'
 
-export class Resource<T> {
-	#model
-	#key
-	#fromServer
-
-	constructor({
-		model,
-		key,
-		fromServer,
-	}: {
-		key: Key
-		fromServer: () => Promise<T>
-		model: ModelName
-	}) {
-		this.#model = model
-		this.#key = key
-		this.#fromServer = fromServer
+export function createResource<T>({
+	model,
+	key,
+	fromServer,
+}: {
+	key: Key
+	fromServer: () => Promise<T>
+	model: ModelName
+}): Resource<T> {
+	function getResourceCell() {
+		return getCell(model, key) as Cell<T>
 	}
 
-	get #cell() {
-		return getCell(this.#model, this.#key) as Cell<T>
-	}
-
-	get current() {
-		const cell = this.#cell
+	function getCurrent() {
+		const cell = getResourceCell()
 		const overrides = cell.overrides
 		if (overrides.length) {
 			return overrides.at(-1)!()
@@ -37,23 +27,9 @@ export class Resource<T> {
 		return cell.current
 	}
 
-	get error() {
-		return this.#cell.error
-	}
-
-	get loading() {
-		return this.#cell.loading
-	}
-
-	get [Symbol.toStringTag]() {
-		return 'SWR Resource'
-	}
-
-	/* --- */
-
 	// @ts-expect-error Signatures are cleaner this way
-	#then: Promise<T>['then'] = $derived.by(() => {
-		const cell = this.#cell
+	const then: Promise<T>['then'] = $derived.by(() => {
+		const cell = getResourceCell()
 		const p = cell.promise
 		cell.overrides.length
 
@@ -61,7 +37,7 @@ export class Resource<T> {
 
 		return (resolve, reject) => {
 			const result = p.then(tick).then(() => {
-				return this.current as T
+				return getCurrent() as T
 			})
 
 			if (resolve || reject) {
@@ -72,53 +48,74 @@ export class Resource<T> {
 		}
 	})
 
-	get then() {
-		return this.#then
-	}
+	return {
+		get current() {
+			return getCurrent()
+		},
 
-	get catch() {
-		this.#then
-		return (reject?: ((reason: any) => any) | undefined | null) => {
-			return this.#then(undefined, reject)
-		}
-	}
+		get error() {
+			return getResourceCell().error
+		},
 
-	get finally() {
-		this.#then
-		return (fn?: (() => void) | undefined | null) => {
-			return this.#then(
-				(value) => {
-					fn?.()
-					return value
-				},
-				(error) => {
-					fn?.()
-					throw error
-				},
-			)
-		}
-	}
+		get loading() {
+			return getResourceCell().loading
+		},
 
-	/* --- */
+		/* --- */
 
-	async delete() {
-		await DB.delete(this.#model, this.#key)
+		get [Symbol.toStringTag]() {
+			return 'SWR Resource'
+		},
 
-		const cells = getCellMap(this.#model)
-		cells.delete(this.#key)
-	}
+		get then() {
+			return then
+		},
 
-	async refresh() {
-		return this.#cell.run(this.#fromServer)
-	}
+		get catch() {
+			then
+			return (reject?: ((reason: any) => any) | undefined | null) => {
+				return then(undefined, reject)
+			}
+		},
 
-	async set(data: T) {
-		const entry = createCacheEntry(data)
-		this.#cell.set(entry)
-		await DB.persist(this.#model, this.#key, entry)
-	}
+		get finally() {
+			then
+			return (fn?: (() => void) | undefined | null) => {
+				return then(
+					(value) => {
+						fn?.()
+						return value
+					},
+					(error) => {
+						fn?.()
+						throw error
+					},
+				)
+			}
+		},
 
-	async update(data: T, fn: () => Promise<T | void>) {
-		return this.#cell.optimistic(data, fn)
+		/* --- */
+
+		async delete() {
+			await DB.delete(model, key)
+
+			const cells = getCellMap(model)
+			cells.delete(key)
+		},
+
+		async refresh() {
+			return getResourceCell().run(fromServer)
+		},
+
+		async set(data: T) {
+			const entry = createCacheEntry(data)
+			getResourceCell().set(entry)
+			await DB.persist(model, key, entry)
+			return data
+		},
+
+		async update(data: T, fn: () => Promise<T | void>) {
+			return getResourceCell().optimistic(data, fn)
+		},
 	}
 }

@@ -1,7 +1,7 @@
 import { getCell, getCellMap } from './cell/index.js'
-import type { Key, MaybePromise, ModelName, SWR } from './types.js'
+import type { Key, MaybePromise, Model, ModelName, Resource } from './types.js'
 import { getKey, reverseKey } from './key.js'
-import { Resource } from './resource.svelte.js'
+import { createResource } from './resource.svelte.js'
 import { untrack } from 'svelte'
 import { DB } from './db/index.js'
 import { memoize } from './util/memoize.js'
@@ -12,7 +12,7 @@ export function swr<ID = void, T = any>(config: {
 	name: string
 	maxAge?: number
 	fetcher(id: ID): MaybePromise<T>
-}): SWR<ID, T> {
+}): Model<ID, T> {
 	const model = config.name as ModelName
 	const resources = new Map<Key, Resource<T>>()
 
@@ -26,7 +26,7 @@ export function swr<ID = void, T = any>(config: {
 	function getResource(id: ID) {
 		const key = getKey(id)
 		if (!resources.has(key)) {
-			const resource = new Resource({
+			const resource = createResource({
 				key,
 				model,
 				async fromServer() {
