@@ -107,7 +107,7 @@ Creates a new Model object. `ID` must be JSON serializable and `DATA` must be el
 
   Sets data
 
-- `Model.update(id: ID, data: DATA, fn: () => Promise<DATA | void>) => Promise<DATA>`
+- `Model.update(id: ID, data: DATA, fn: (data: DATA) => Promise<DATA | void>) => Promise<DATA>`
 
   Performs an optimistic update. The updated data will be displayed immediately, but will not be persisted to cache until `fn` resolves. If `fn` rejects or errors, the update will be rolled back.
 
@@ -132,7 +132,7 @@ For convenience, `Resource` provides an alias for every function on `Model` that
 - `Resource.delete() => Promise<void>`
 - `Resource.refresh() => Promise<DATA>`
 - `Resource.set(data: DATA) => Promise<DATA>`
-- `Resource.update(data: DATA, fn: () => Promise<DATA | void>) => Promise<DATA>`
+- `Resource.update(data: DATA, fn: (data: DATA) => Promise<DATA | void>) => Promise<DATA>`
 
 ### clearAll() => Promise<void>
 

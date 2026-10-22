@@ -46,12 +46,12 @@ export function swr<ID = void, T = any>(config: {
 			cells.clear()
 		},
 
-		async delete(id: ID) {
+		async delete(id) {
 			const resource = getResource(id)
 			return resource.delete()
 		},
 
-		get(id: ID | undefined) {
+		get(id) {
 			if (arguments.length === 1 && id === undefined) {
 				return createResourceStub() as Resource<T>
 			}
@@ -83,18 +83,18 @@ export function swr<ID = void, T = any>(config: {
 			return raw_keys.map(reverseKey)
 		},
 
-		refresh(id: ID) {
+		refresh(id) {
 			const resource = getResource(id)
 			return resource.refresh()
 		},
 
-		async set(id: ID, data: T) {
+		async set(id, data) {
 			const resource = getResource(id)
 			await resource.set(data)
 			return data
 		},
 
-		async update(id: ID, data: T, fn: () => Promise<T | void>) {
+		async update(id, data, fn) {
 			const resource = getResource(id)
 			return resource.update(data, fn)
 		},

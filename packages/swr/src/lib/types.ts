@@ -13,7 +13,7 @@ export type Model<ID, DATA> = {
 	keys(): Promise<ID[]>
 	refresh(id: ID): Promise<DATA>
 	set(id: ID, data: DATA): Promise<DATA>
-	update(id: ID, data: DATA, fn: () => Promise<DATA | void>): Promise<DATA>
+	update(id: ID, data: DATA, fn: (data: DATA) => Promise<DATA | void>): Promise<DATA>
 }
 
 export type Resource<DATA> = Promise<DATA> & {
@@ -23,5 +23,5 @@ export type Resource<DATA> = Promise<DATA> & {
 	delete(): Promise<void>
 	refresh(): Promise<DATA>
 	set(data: DATA): Promise<DATA>
-	update(data: DATA, fn: () => Promise<DATA | void>): Promise<DATA>
+	update(data: DATA, fn: (data: DATA) => Promise<DATA | void>): Promise<DATA>
 }

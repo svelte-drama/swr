@@ -103,10 +103,6 @@ main :global(a) {
 	text-decoration-thickness: 1.5px;
 	text-underline-offset: 1.5px;
 }
-main :global(pre.shiki) {
-	border-radius: 0.5em;
-	padding: 0.5em 1em;
-}
 main :global(:not(pre) > code) {
 	background: var(--ds-gray-300);
 	border-radius: 3px;

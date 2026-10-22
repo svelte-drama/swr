@@ -107,14 +107,14 @@ export function createResource<T>({
 			return getResourceCell().run(fromServer)
 		},
 
-		async set(data: T) {
+		async set(data) {
 			const entry = createCacheEntry(data)
 			getResourceCell().set(entry)
 			await DB.persist(model, key, entry)
 			return data
 		},
 
-		async update(data: T, fn: () => Promise<T | void>) {
+		async update(data, fn) {
 			return getResourceCell().optimistic(data, fn)
 		},
 	}

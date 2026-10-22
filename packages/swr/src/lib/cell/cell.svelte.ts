@@ -36,13 +36,13 @@ export class Cell<T> {
 		})
 	}
 
-	async optimistic(value: T, fn: () => MaybePromise<T | void>) {
+	async optimistic(value: T, fn: (value: T) => MaybePromise<T | void>) {
 		const override = () => value
 		this.overrides.push(override)
 		await tick()
 
 		return this.run(async () => {
-			const data = await fn()
+			const data = await fn(value)
 			return data === undefined ? value : data
 		}).finally(() => {
 			const index = this.overrides.indexOf(override)

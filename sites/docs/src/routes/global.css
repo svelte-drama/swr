@@ -5,6 +5,7 @@
 	font-size: 110%;
 	font-weight: normal;
 
+	--font-button: ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', 'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif;
 	--ds-gray-100: hsla(0, 0%, 95%, 1);
 	--ds-gray-200: hsla(0, 0%, 92%, 1);
 	--ds-gray-300: hsla(0, 0%, 90%, 1);
@@ -37,4 +38,10 @@ h4,
 h5,
 h6 {
 	margin-top: 1em;
+}
+
+pre.shiki {
+	border-radius: 0.5em;
+	overflow: auto;
+	padding: 0.5em 1em;
 }
