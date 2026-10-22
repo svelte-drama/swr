@@ -13,6 +13,12 @@ Notable features:
 - SSR
 - Fully Typed
 
+## Installation
+
+```
+npm install --save @svelte-drama/swr
+```
+
 ## Quick Start
 
 > ❗ **Important**  
@@ -131,7 +137,7 @@ For convenience, `Resource` provides an alias for every function on `Model` that
 ### clearAll() => Promise<void>
 
 ```ts
-import { clearAll } from '@svelte-drama/swr`
+import { clearAll } from '@svelte-drama/swr'
 clearAll()
 ```
 

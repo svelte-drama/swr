@@ -1,6 +1,6 @@
 import { getRequestEvent } from '$app/server'
 import { IS_BROWSER } from '#lib/util/is-browser.js'
-import { setRequestContextFn } from './isomorphic'
+import { setRequestContextFn } from './isomorphic.js'
 
 export function enableSSR() {
 	setRequestContextFn(() => {

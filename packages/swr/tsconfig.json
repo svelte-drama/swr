@@ -11,7 +11,8 @@
 		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
-		"moduleResolution": "bundler"
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext"
 	},
 	"include": ["src", "vite.config.ts", "playwright.config.ts"]
 	// Path aliases are handled by subpath imports in package.json, see https://svelte.dev/docs/kit/$lib

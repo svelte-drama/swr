@@ -1,6 +1,6 @@
-import { getCacheKey } from './key'
-import type { Key, ModelName } from './types'
-import { IS_BROWSER } from './util/is-browser'
+import { getCacheKey } from './key.js'
+import type { Key, ModelName } from './types.js'
+import { IS_BROWSER } from './util/is-browser.js'
 
 export const lock = !IS_BROWSER || typeof navigator.locks === 'undefined' ? MockLock : NavigatorLock
 

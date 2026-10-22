@@ -1,6 +1,6 @@
 <script lang="ts">
 import { onDestroy } from 'svelte'
-import { setSuspenseListContext } from './context'
+import { setSuspenseListContext } from './context.js'
 
 interface Props {
 	collapse?: boolean

@@ -1,9 +1,9 @@
 import { tick } from 'svelte'
-import { getCell, getCellMap } from './cell'
-import type { Key, ModelName } from './types'
-import { createCacheEntry } from './cache-entry.svelte'
-import { DB } from './db'
-import type { Cell } from './cell/cell.svelte'
+import { getCell, getCellMap } from './cell/index.js'
+import type { Key, ModelName } from './types.js'
+import { createCacheEntry } from './cache-entry.svelte.js'
+import { DB } from './db/index.js'
+import type { Cell } from './cell/cell.svelte.js'
 
 export class Resource<T> {
 	#model

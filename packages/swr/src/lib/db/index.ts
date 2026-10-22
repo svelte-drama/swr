@@ -2,8 +2,8 @@ import type { CacheEntry } from '#lib/cache-entry.svelte.js'
 import { clearAllCells, getCell, getCellMap } from '#lib/cell/index.js'
 import type { Key, ModelName } from '#lib/types.js'
 import { IS_BROWSER } from '#lib/util/is-browser.js'
-import { createChannel } from './channel'
-import { createIndexedDB } from './indexed-db'
+import { createChannel } from './channel.js'
+import { createIndexedDB } from './indexed-db.js'
 
 export const DB = IS_BROWSER ? createDatabase() : createMockDatabase()
 

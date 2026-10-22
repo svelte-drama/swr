@@ -1,6 +1,6 @@
 import { SvelteMap } from 'svelte/reactivity'
-import type { Key, ModelName } from '../types'
-import { Cell } from './cell.svelte'
+import type { Key, ModelName } from '../types.js'
+import { Cell } from './cell.svelte.js'
 import { getOrInsert } from '#lib/util/get-or-insert.js'
 import { getRequestContext } from '#lib/kit/isomorphic.js'
 

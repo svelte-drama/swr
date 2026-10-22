@@ -1,7 +1,6 @@
 {
 	"name": "svelte-drama",
 	"private": true,
-	"license": "0BSD",
 	"type": "module",
 	"packageManager": "pnpm@12.5.1",
 	"scripts": {

@@ -1,6 +1,6 @@
 import { hydratable } from 'svelte'
-import { getCacheKey } from './key'
-import type { Key, ModelName } from './types'
+import { getCacheKey } from './key.js'
+import type { Key, ModelName } from './types.js'
 
 export function dehydrate<T>(model: ModelName, key: Key) {
 	if (typeof window === 'undefined') return

@@ -1,12 +1,12 @@
-import { getCell, getCellMap } from './cell'
-import type { Key, MaybePromise, ModelName, SWR } from './types'
-import { getKey, reverseKey } from './key'
-import { Resource } from './resource.svelte'
+import { getCell, getCellMap } from './cell/index.js'
+import type { Key, MaybePromise, ModelName, SWR } from './types.js'
+import { getKey, reverseKey } from './key.js'
+import { Resource } from './resource.svelte.js'
 import { untrack } from 'svelte'
-import { DB } from './db'
-import { memoize } from './util/memoize'
-import { Requests } from './requests'
-import { trackIsOnline } from './online.svelte.ts'
+import { DB } from './db/index.js'
+import { memoize } from './util/memoize.js'
+import { Requests } from './requests.js'
+import { trackIsOnline } from './online.svelte.js'
 
 export function swr<ID = void, T = any>(config: {
 	name: string

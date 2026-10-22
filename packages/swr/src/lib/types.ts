@@ -1,4 +1,4 @@
-import type { Resource } from './resource.svelte'
+import type { Resource } from './resource.svelte.js'
 
 export const SWR_VERSION = 5
 

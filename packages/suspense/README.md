@@ -2,7 +2,7 @@
 
 `<SuspenseList>` orchestrates the loading of all child `<Suspense>` containers. It guarantees they will load in display order. This is useful to avoid multiple, distracting pop-ins of content or reflow of elements while the user is reading.
 
-![Visual demonstration of SuspenseList](./example.gif)
+![Visual demonstration of SuspenseList](https://raw.githubusercontent.com/svelte-drama/swr/main/packages/suspense/example.gif)
 
 ## Installation
 

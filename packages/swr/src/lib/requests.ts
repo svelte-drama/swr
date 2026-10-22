@@ -1,10 +1,10 @@
-import { createCacheEntry, type CacheEntry } from './cache-entry.svelte'
-import { getCell } from './cell'
-import { INITIALIZING, UNINITIALIZED } from './cell/cell.svelte'
-import { DB } from './db'
-import type { Key, MaybePromise, ModelName } from './types'
-import { dehydrate, hydrate } from './hydrate'
-import { IS_BROWSER } from './util/is-browser'
+import { createCacheEntry, type CacheEntry } from './cache-entry.svelte.js'
+import { getCell } from './cell/index.js'
+import { INITIALIZING, UNINITIALIZED } from './cell/cell.svelte.js'
+import { DB } from './db/index.js'
+import type { Key, MaybePromise, ModelName } from './types.js'
+import { dehydrate, hydrate } from './hydrate.js'
+import { IS_BROWSER } from './util/is-browser.js'
 
 type Config<ID, T> = {
 	maxAge?: number

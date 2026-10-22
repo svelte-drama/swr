@@ -1,4 +1,4 @@
-import { IS_BROWSER } from './is-browser'
+import { IS_BROWSER } from './is-browser.js'
 
 export function pageWasReloaded() {
 	if (!IS_BROWSER) return false

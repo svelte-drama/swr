@@ -1,5 +1,5 @@
 import type { CacheEntry } from '#lib/cache-entry.svelte.js'
-import { SWR_VERSION, type Key, type ModelName } from '../types'
+import { SWR_VERSION, type Key, type ModelName } from '../types.js'
 import { on } from 'svelte/events'
 
 export function createChannel() {
