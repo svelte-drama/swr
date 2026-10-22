@@ -71,13 +71,13 @@ Creates a new Model object. `ID` must be JSON serializable and `DATA` must be el
 
 - `name: string`
 
-  A name for this resource. All resources with the same name share a cache and data.
+  A name for this model. All models with the same name share a cache.
 
 - `fetcher: (id: ID) => MaybePromise<DATA>`
 
   Your function for retrieving data. Use any library or method you like.
 
-- `maxAge: number`
+- `maxAge?: number`
 
   Maximum time in milliseconds before data is considered stale. If data is stale, calling `get` will immediately return any cached data and then perform a background update.
 
@@ -97,7 +97,7 @@ Creates a new Model object. `ID` must be JSON serializable and `DATA` must be el
 
 - `Model.get(id: ID) => Promise<DATA> & Resource<DATA>`
 
-  Fetches data
+  Returns cached data if available, otherwise performs a new fetch. If the cached data is currently stale, a new fetch is performed in the background.
 
 - `Model.refresh(id: ID) => Promise<DATA>`
 

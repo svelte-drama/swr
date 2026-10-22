@@ -39,7 +39,7 @@ Returns all ids that are currently in cache for this model.
 
 ### `Model.get(id: ID) => Promise<DATA> & Resource<DATA>`
 
-Return cached data if available, otherwise performs a new fetch. If the cached data is currently stale, a new fetch is performed in the background.
+Returns cached data if available, otherwise performs a new fetch. If the cached data is currently stale, a new fetch is performed in the background.
 
 ### `Model.refresh(id: ID) => Promise<DATA>`
 

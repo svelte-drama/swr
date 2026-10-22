@@ -37,7 +37,7 @@ const Model = swr({
 const value = $derived(await Model.get(id))
 ```
 
-The first request for a given id calls your `fetcher` function and caches the result. Subsequent calls will be served from cache, regardless of whether they come from another component, a new page load, or a different tab..
+The first request for a given id calls your `fetcher` function and caches the result. Subsequent calls will be served from cache, regardless of whether they come from another component, a new page load, or a different tab.
 
 ## Updating Data
 

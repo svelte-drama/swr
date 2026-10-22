@@ -56,7 +56,6 @@ export class Resource<T> {
 		const cell = this.#cell
 		const p = cell.promise
 		cell.overrides.length
-		console.log(cell.overrides)
 
 		if (!p) throw new TypeError('SWR Uninitialized')
 
