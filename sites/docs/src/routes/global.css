@@ -1,31 +1,44 @@
 :root {
 	background: var(--ds-background-200);
 	color: var(--ds-gray-1000);
-	font-family: Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif;
+	color-scheme: light dark;
+	font-family:
+		Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia,
+		serif;
 	font-size: 100%;
 	font-weight: normal;
 	line-height: 1.5;
 
+	@media (max-width: 50em) {
+		font-size: 87.5%;
+	}
+
 	--header-height: 4rem;
 	--header-margin: 2rem;
-	--font-button: ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', 'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif;
-	--font-code: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-	--ds-background-200: hsla(0, 0%, 98%, 1);
-	--ds-gray-100: hsla(0, 0%, 95%, 1);
-	--ds-gray-200: hsla(0, 0%, 92%, 1);
-	--ds-gray-300: hsla(0, 0%, 90%, 1);
-	--ds-gray-400: hsla(0, 0%, 92%, 1);
-	--ds-gray-500: hsla(0, 0%, 79%, 1);
-	--ds-gray-600: hsla(0, 0%, 66%, 1);
-	--ds-gray-700: hsla(0, 0%, 56%, 1);
-	--ds-gray-800: hsla(0, 0%, 49%, 1);
-	--ds-gray-900: hsla(0, 0%, 30%, 1);
-	--ds-gray-1000: hsla(0, 0%, 9%, 1);
+	--page-gutter: 1rem;
+	--font-button:
+		ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT',
+		'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif;
+	--font-code:
+		ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+	--ds-background-100: light-dark(hsla(0, 0%, 100%, 1), hsla(0, 0%, 4%, 1));
+	--ds-background-200: light-dark(hsla(0, 0%, 98%, 1), hsla(0, 0%, 0%, 1));
+	--ds-gray-100: light-dark(hsla(0, 0%, 95%, 1), hsla(0, 0%, 10%, 1));
+	--ds-gray-200: light-dark(hsla(0, 0%, 92%, 1), hsla(0, 0%, 12%, 1));
+	--ds-gray-300: light-dark(hsla(0, 0%, 90%, 1), hsla(0, 0%, 16%, 1));
+	--ds-gray-400: light-dark(hsla(0, 0%, 92%, 1), hsla(0, 0%, 18%, 1));
+	--ds-gray-500: light-dark(hsla(0, 0%, 79%, 1), hsla(0, 0%, 27%, 1));
+	--ds-gray-600: light-dark(hsla(0, 0%, 66%, 1), hsla(0, 0%, 53%, 1));
+	--ds-gray-700: light-dark(hsla(0, 0%, 56%, 1), hsla(0, 0%, 56%, 1));
+	--ds-gray-800: light-dark(hsla(0, 0%, 49%, 1), hsla(0, 0%, 49%, 1));
+	--ds-gray-900: light-dark(hsla(0, 0%, 30%, 1), hsla(0, 0%, 63%, 1));
+	--ds-gray-1000: light-dark(hsla(0, 0%, 9%, 1), hsla(0, 0%, 93%, 1));
 }
 html {
 	scroll-padding-top: calc(var(--header-height) + var(--header-margin));
 }
-html, body {
+html,
+body {
 	margin: 0;
 	padding: 0;
 }
@@ -36,7 +49,7 @@ h4,
 h5,
 h6 {
 	font-weight: inherit;
-	margin: 1.5em 0 .5rem;
+	margin: 1.5em 0 0.5rem;
 	text-box: trim-start cap alphabetic;
 
 	+ p {
@@ -57,9 +70,21 @@ h4 {
 	font-size: 1.25rem;
 }
 
+a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 1.5px;
+}
+
 code {
 	font-family: var(--font-code);
 	font-size: inherit;
+}
+:not(pre) > code {
+	background: var(--ds-gray-300);
+	border-radius: 3px;
+	padding: 1px 0.25em;
 }
 pre.shiki {
 	border-radius: 0.5em;
@@ -68,13 +93,24 @@ pre.shiki {
 	overflow: auto;
 	padding: 0.5em 1em;
 	tab-size: 2;
+
+	/* Full bleed, cancelling the page gutter */
+	@media (max-width: 50em) {
+		border-radius: 0;
+		margin-inline: calc(-1 * var(--page-gutter));
+	}
 }
 
 .markdown-alert {
-	background: hsla(0, 0%, 99.5%, 1);
+	background: var(--ds-background-100);
 	border-left: 0.25em solid var(--alert-color);
 	margin: 1em 0;
 	padding: 0.5em 1em;
+
+	/* Full bleed, cancelling the page gutter */
+	@media (max-width: 50em) {
+		margin-inline: calc(-1 * var(--page-gutter));
+	}
 
 	p {
 		margin: 0;
@@ -93,17 +129,17 @@ pre.shiki {
 	}
 }
 .markdown-alert-note {
-	--alert-color: #0969da;
+	--alert-color: light-dark(#0969da, #4493f8);
 }
 .markdown-alert-tip {
-	--alert-color: #1a7f37;
+	--alert-color: light-dark(#1a7f37, #3fb950);
 }
 .markdown-alert-important {
-	--alert-color: #8250df;
+	--alert-color: light-dark(#8250df, #ab7df8);
 }
 .markdown-alert-warning {
-	--alert-color: #9a6700;
+	--alert-color: light-dark(#9a6700, #d29922);
 }
 .markdown-alert-caution {
-	--alert-color: #cf222e;
+	--alert-color: light-dark(#cf222e, #f85149);
 }

@@ -56,7 +56,12 @@ $effect(() => {
 	<ul>
 		{#each toc as { depth, id, text } (id)}
 			<li class:sub={depth > 2}>
-				<a href="#{id}" onclick={() => select(id)} class:active={active === id} aria-current={active === id ? 'location' : undefined}>
+				<a
+					href="#{id}"
+					onclick={() => select(id)}
+					class:active={active === id}
+					aria-current={active === id ? 'location' : undefined}
+				>
 					{text}
 				</a>
 			</li>

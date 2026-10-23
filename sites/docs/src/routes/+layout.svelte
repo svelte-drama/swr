@@ -17,6 +17,6 @@ let { children } = $props()
 .page {
 	margin: 0 auto 4em;
 	max-width: 120ch;
-	padding: 0 1em;
+	padding: 0 var(--page-gutter);
 }
 </style>

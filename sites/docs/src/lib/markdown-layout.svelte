@@ -33,7 +33,6 @@ let { children, title, toc = [] }: Props = $props()
 }
 article {
 	min-width: 0;
-
 }
 
 @media (max-width: 70em) {

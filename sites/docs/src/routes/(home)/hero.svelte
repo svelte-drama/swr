@@ -13,20 +13,20 @@
 
 <style>
 .hero {
-  font-size: 1.25rem;
-  padding: 3rem 0;
+	font-size: 1.25rem;
+	padding: 3rem 0;
 }
 h1 {
-  font-size: 3.815rem;
+	font-size: min(3.815rem, 10vw);
 }
 p {
-  margin: 0;
+	margin: 0;
 }
 .links {
 	display: flex;
 	list-style: none;
 	gap: 1em;
-  margin-top: 2rem;
+	margin-top: 2rem;
 	padding: 0;
 
 	a {
@@ -42,7 +42,7 @@ p {
 	li:last-child a {
 		background: var(--ds-background-200);
 		border: 1px solid var(--ds-gray-500);
-    color: inherit;
+		color: inherit;
 	}
 }
 </style>
