@@ -4,6 +4,7 @@ import adapter from '@sveltejs/adapter-auto'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { defineConfig } from 'vite'
 import { codeToHtml } from 'shiki'
+import { remarkToc } from './src/lib/remark-toc.ts'
 
 export default defineConfig({
 	plugins: [
@@ -25,6 +26,7 @@ export default defineConfig({
 					},
 					layout: join(import.meta.dirname, './src/lib/markdown-layout.svelte'),
 					layoutPropForwarding: 'runes',
+					remarkPlugins: [remarkToc],
 				}),
 			],
 			extensions: ['.svelte', '.svx', '.md'],
