@@ -34,9 +34,6 @@ let { children, title, toc = [] }: Props = $props()
 article {
 	min-width: 0;
 
-	:global(:is(h2, h3)[id]) {
-		scroll-margin-top: 1em;
-	}
 }
 
 @media (max-width: 70em) {

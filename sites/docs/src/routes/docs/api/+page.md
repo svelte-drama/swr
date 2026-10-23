@@ -16,7 +16,7 @@ A name for this model. All models with the same name share a cache.
 
 Your function for retrieving data. Use any library or method you like.
 
-> 💡 **Tip**  
+> [!TIP]
 > `ID` can be anything that is JSON serializable: a `string`, `number`, `array`, or `object`. Objects will automatically be sorted so that `{ foo: 1, bar: 2 }` and `{ bar: 2, foo: 1 }` are equivalent.
 
 #### `maxAge?: number`

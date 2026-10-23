@@ -24,9 +24,9 @@ let { children, example: Example, title }: Props = $props()
 	align-items: center;
 	border-top: 1px solid var(--ds-gray-500);
 	display: grid;
-	gap: 3em;
+	gap: 3rem;
 	grid-template-columns: 40% minmax(0, 1fr);
-	padding: 2em 0;
+	padding: 2rem 0;
 
 	@media (max-width: 50em) {
 		display: block;
@@ -36,6 +36,7 @@ h2 {
 	margin-top: 0;
 }
 p {
+	font-size: 1.25rem;
 	margin: 0;
 }
 </style>

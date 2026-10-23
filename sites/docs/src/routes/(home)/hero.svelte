@@ -6,15 +6,18 @@
 			<a href="/docs/getting-started"> Get Started </a>
 		</li>
 		<li>
-			<a href="https://github.com/svelte-drama/swr"> View on GitHub </a>
+			<a href="https://github.com/svelte-drama/swr/tree/main/packages/swr"> View on GitHub </a>
 		</li>
 	</ul>
 </section>
 
 <style>
 .hero {
-  padding: 3em 0;
-
+  font-size: 1.25rem;
+  padding: 3rem 0;
+}
+h1 {
+  font-size: 3.815rem;
 }
 p {
   margin: 0;
@@ -37,7 +40,7 @@ p {
 		color: var(--ds-gray-100);
 	}
 	li:last-child a {
-		background: hsla(0, 0%, 98%, 1);
+		background: var(--ds-background-200);
 		border: 1px solid var(--ds-gray-500);
     color: inherit;
 	}

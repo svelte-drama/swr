@@ -68,10 +68,10 @@ $effect(() => {
 nav {
 	align-self: start;
 	font-size: 85%;
-	max-height: calc(100vh - 2em);
+	max-height: calc(100vh - var(--header-height) - var(--header-margin) - 1rem);
 	overflow-y: auto;
 	position: sticky;
-	top: 1em;
+	top: calc(var(--header-height) + var(--header-margin));
 }
 p {
 	font-weight: bold;

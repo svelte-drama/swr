@@ -30,7 +30,7 @@ const Model = swr({
 
 ## Fetching
 
-> ❗ **Important**  
+> [!IMPORTANT]
 > This example requires Svelte's [experimental async support](https://svelte.dev/docs/svelte/await-expressions) to be enabled via `compilerOptions`.
 
 ```ts

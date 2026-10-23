@@ -1,11 +1,16 @@
 :root {
-	background: hsla(0, 0%, 98%, 1);
+	background: var(--ds-background-200);
 	color: var(--ds-gray-1000);
-	font-family: Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif;
-	font-size: 110%;
+	font-family: Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif;
+	font-size: 100%;
 	font-weight: normal;
+	line-height: 1.5;
 
+	--header-height: 4rem;
+	--header-margin: 2rem;
 	--font-button: ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', 'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif;
+	--font-code: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+	--ds-background-200: hsla(0, 0%, 98%, 1);
 	--ds-gray-100: hsla(0, 0%, 95%, 1);
 	--ds-gray-200: hsla(0, 0%, 92%, 1);
 	--ds-gray-300: hsla(0, 0%, 90%, 1);
@@ -17,31 +22,88 @@
 	--ds-gray-900: hsla(0, 0%, 30%, 1);
 	--ds-gray-1000: hsla(0, 0%, 9%, 1);
 }
+html {
+	scroll-padding-top: calc(var(--header-height) + var(--header-margin));
+}
+html, body {
+	margin: 0;
+	padding: 0;
+}
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-	margin-bottom: .5rem;
+	font-weight: inherit;
+	margin: 1.5em 0 .5rem;
+	text-box: trim-start cap alphabetic;
+
+	+ p {
+		margin-top: 0;
+	}
 }
 h1 {
+	font-size: 2.441rem;
 	margin-top: 0;
 }
 h2 {
-	margin-top: 1.5em;
+	font-size: 1.953rem;
 }
 h3 {
-	margin-top: 1.25em;
+	font-size: 1.563rem;
 }
-h4,
-h5,
-h6 {
-	margin-top: 1em;
+h4 {
+	font-size: 1.25rem;
 }
 
+code {
+	font-family: var(--font-code);
+	font-size: inherit;
+}
 pre.shiki {
 	border-radius: 0.5em;
+	font-family: var(--font-code);
+	font-variant-ligatures: none;
 	overflow: auto;
 	padding: 0.5em 1em;
+	tab-size: 2;
+}
+
+.markdown-alert {
+	background: hsla(0, 0%, 99.5%, 1);
+	border-left: 0.25em solid var(--alert-color);
+	margin: 1em 0;
+	padding: 0.5em 1em;
+
+	p {
+		margin: 0;
+	}
+}
+.markdown-alert-title {
+	align-items: center;
+	color: var(--alert-color);
+	display: flex;
+	font-weight: 500;
+	gap: 0.5em;
+	margin-bottom: 0.25em;
+
+	svg {
+		fill: currentColor;
+	}
+}
+.markdown-alert-note {
+	--alert-color: #0969da;
+}
+.markdown-alert-tip {
+	--alert-color: #1a7f37;
+}
+.markdown-alert-important {
+	--alert-color: #8250df;
+}
+.markdown-alert-warning {
+	--alert-color: #9a6700;
+}
+.markdown-alert-caution {
+	--alert-color: #cf222e;
 }
