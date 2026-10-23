@@ -12,7 +12,7 @@ let { children, example: Example, title }: Props = $props()
 <section class="feature">
 	<div class="description">
 		<h2>{title}</h2>
-		<p>{@render children()}</p>
+		{@render children()}
 	</div>
 	<div class="example">
 		<Example />
@@ -35,7 +35,7 @@ let { children, example: Example, title }: Props = $props()
 h2 {
 	margin-top: 0;
 }
-p {
+.description :global(p) {
 	font-size: 1.25rem;
 	margin: 0;
 }
