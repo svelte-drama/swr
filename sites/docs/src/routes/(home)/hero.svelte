@@ -13,8 +13,18 @@
 
 <style>
 .hero {
-	text-align: center;
-  padding: 15vh 0;
+  padding: 3em 0;
+
+}
+p {
+  margin: 0;
+}
+.links {
+	display: flex;
+	list-style: none;
+	gap: 1em;
+  margin-top: 2rem;
+	padding: 0;
 
 	a {
 		border-radius: 2em;
@@ -31,12 +41,5 @@
 		border: 1px solid var(--ds-gray-500);
     color: inherit;
 	}
-}
-.links {
-	display: flex;
-	justify-content: center;
-	list-style: none;
-	gap: 1em;
-	padding: 0;
 }
 </style>
