@@ -3,6 +3,7 @@
 	"description": "Promise based data fetching and caching for Svelte, with first-class support for top level await",
 	"version": "5.0.0",
 	"license": "0BSD",
+	"homepage": "https://svelte-drama.dev",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",

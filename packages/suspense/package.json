@@ -3,6 +3,7 @@
 	"type": "module",
 	"description": "Put Svelte in Suspense",
 	"license": "0BSD",
+	"homepage": "https://svelte-drama.dev/suspense",
 	"version": "3.0.0",
 	"sideEffects": false,
 	"scripts": {
