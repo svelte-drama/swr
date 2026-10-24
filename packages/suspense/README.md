@@ -23,28 +23,28 @@ import { getData } from './your-api.ts'
 </script>
 
 <SuspenseList collapse>
-	<Suspense>
-		{await getData(1)}
-		{#snippet pending()}⌛{/snippet}
-	</Suspense>
-	<Suspense>
-		{await getData(2)}
-		{#snippet pending()}⌛{/snippet}
-	</Suspense>
-	<Suspense>
-		{await getData(3)}
-		{#snippet pending()}⌛{/snippet}
-	</Suspense>
+  <Suspense>
+    {await getData(1)}
+    {#snippet pending()}⌛{/snippet}
+  </Suspense>
+  <Suspense>
+    {await getData(2)}
+    {#snippet pending()}⌛{/snippet}
+  </Suspense>
+  <Suspense>
+    {await getData(3)}
+    {#snippet pending()}⌛{/snippet}
+  </Suspense>
 </SuspenseList>
 ```
 
 ## Reference
 
-### `<Suspense>`
+### \<Suspense>
 
 `<Suspense>` extends `<svelte:boundary>` and supports the same properties.
 
-### `<SuspenseList>`
+### \<SuspenseList>
 
 - _collapse_: Boolean. Defaults to `false`. If `true`, only one loading state will be shown among the children.
 

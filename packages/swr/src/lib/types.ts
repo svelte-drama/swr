@@ -18,7 +18,7 @@ export type Model<ID, DATA> = {
 
 export type Resource<DATA> = Promise<DATA> & {
 	current: DATA | undefined
-	error: unknown
+	error: any
 	loading: boolean
 	delete(): Promise<void>
 	refresh(): Promise<DATA>

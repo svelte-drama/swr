@@ -16,11 +16,11 @@ npm install --save @svelte-drama/swr
 import { swr } from '@svelte-drama/swr'
 
 const Model = swr({
-	name: 'model-name',
-	async fetcher(id: number) {
-		const request = await fetch(`/your-api/${id}`)
-		return request.text()
-	},
+  name: 'model-name',
+  async fetcher(id: number) {
+    const request = await fetch(`/your-api/${id}`)
+    return request.text()
+  },
 })
 ```
 

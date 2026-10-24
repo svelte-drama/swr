@@ -29,11 +29,11 @@ npm install --save @svelte-drama/swr
 import { swr } from '@svelte-drama/swr'
 
 const Model = swr({
-	name: 'model-name',
-	async fetcher(id: number) {
-		const request = await fetch(`/your-api/${id}`)
-		return request.text()
-	},
+  name: 'model-name',
+  async fetcher(id: number) {
+    const request = await fetch(`/your-api/${id}`)
+    return request.text()
+  },
 })
 
 const value = $derived(await Model.get(7))
@@ -60,7 +60,9 @@ The display will be immediately updated to the new value and `updateFn` will be 
 
 ## Full Reference
 
-### swr\<ID, DATA>(options) => Model
+### swr\<ID, DATA>(options)
+
+`Model<ID, DATA>`
 
 Creates a new Model object. `ID` must be JSON serializable and `DATA` must be eligible for `structuredClone`.
 
@@ -69,72 +71,100 @@ Creates a new Model object. `ID` must be JSON serializable and `DATA` must be el
 
 #### Options
 
-- `name: string`
+##### name
 
-  A name for this model. All models with the same name share a cache.
+`string`
 
-- `fetcher: (id: ID) => MaybePromise<DATA>`
+A name for this model. All models with the same name share a cache.
 
-  Your function for retrieving data. Use any library or method you like.
+##### fetcher(id: ID)
 
-- `maxAge?: number`
+`MaybePromise<DATA>`
 
-  Maximum time in milliseconds before data is considered stale. If data is stale, calling `get` will immediately return any cached data and then perform a background update.
+Your function for retrieving data. Use any library or method you like.
+
+##### maxAge
+
+Optional `number`
+
+Maximum time in milliseconds before data is considered stale. If data is stale, calling `get` will immediately return any cached data and then perform a background update.
 
 ### Model\<ID, DATA>
 
-- `Model.clear() => Promise<void>`
+#### Model.clear()
 
-  Removes all data for this model from cache. Note that active subscribers will cause data to be immediately refetched.
+`Promise<void>`
 
-- `Model.delete(id: ID) => Promise<void>`
+Removes all data for this model from cache. Note that active subscribers will cause data to be immediately refetched.
 
-  Removes data for a specific id from cache. Note that active subscribers will cause data to be immediately refetched.
+#### Model.delete(id: ID)
 
-- `Model.keys() => Promise<ID[]>`
+`Promise<void>`
 
-  Returns all ids that are currently in cache for this model.
+Removes data for a specific id from cache. Note that active subscribers will cause data to be immediately refetched.
 
-- `Model.get(id: ID) => Promise<DATA> & Resource<DATA>`
+#### Model.keys()
 
-  Returns cached data if available, otherwise performs a new fetch. If the cached data is currently stale, a new fetch is performed in the background.
+`Promise<ID[]>`
 
-- `Model.refresh(id: ID) => Promise<DATA>`
+Returns all ids that are currently in cache for this model.
 
-  Refetches data, regardless of its staleness
+#### Model.get(id: ID)
 
-- `Model.set(id: ID, data: DATA) => Promise<DATA>`
+`Promise<DATA> & Resource<DATA>`
 
-  Sets data
+Returns cached data if available, otherwise performs a new fetch. If the cached data is currently stale, a new fetch is performed in the background.
 
-- `Model.update(id: ID, data: DATA, fn: (data: DATA) => Promise<DATA | void>) => Promise<DATA>`
+#### Model.refresh(id: ID)
 
-  Performs an optimistic update. The updated data will be displayed immediately, but will not be persisted to cache until `fn` resolves. If `fn` rejects or errors, the update will be rolled back.
+`Promise<DATA>`
+
+Refetches data, regardless of its staleness
+
+#### Model.set(id: ID, data: DATA)
+
+`Promise<DATA>`
+
+Sets data
+
+#### Model.update(id: ID, data: DATA, fn: (data: DATA) => Promise\<DATA | void>)
+
+`Promise<DATA>`
+
+Performs an optimistic update. The updated data will be displayed immediately, but will not be persisted to cache until `fn` resolves. If `fn` rejects or errors, the update will be rolled back.
 
 ### Resource\<DATA>
 
-Resource objects can be treated as promises. `then`, `catch`, and `finally` all work as expected. Additionally, reactive properties are exposed for non-async work:
-
-- `Resource.current: DATA | undefined`
-
-  The data from the most recent successful request. It will be `undefined` while initially loading data.
-
-- `Resource.error: any`
-
-  If the most recent request resulted in an error, it will be preserved here.
-
-- `Resource.loading: boolean`
-
-  If there is a network request currently in flight.
+Resource objects can be treated as promises. `then`, `catch`, and `finally` all work as expected.
 
 For convenience, `Resource` provides an alias for every function on `Model` that requires an `ID`:
 
-- `Resource.delete() => Promise<void>`
-- `Resource.refresh() => Promise<DATA>`
-- `Resource.set(data: DATA) => Promise<DATA>`
-- `Resource.update(data: DATA, fn: (data: DATA) => Promise<DATA | void>) => Promise<DATA>`
+- `Resource.delete()`
+- `Resource.refresh()`
+- `Resource.set(data: DATA)`
+- `Resource.update(data: DATA, fn: (data: DATA) => Promise<DATA | void>)`
 
-### clearAll() => Promise<void>
+#### Resource.current
+
+`DATA | undefined`
+
+The data from the most recent successful request. It will be `undefined` while initially loading data.
+
+#### Resource.error
+
+`any`
+
+If the most recent request resulted in an error, it will be preserved here.
+
+#### Resource.loading
+
+`boolean`
+
+If there is a network request currently in flight.
+
+### clearAll()
+
+`Promise<void>`
 
 ```ts
 import { clearAll } from '@svelte-drama/swr'
