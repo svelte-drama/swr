@@ -5,6 +5,7 @@
 	"license": "0BSD",
 	"homepage": "https://svelte-drama.dev",
 	"type": "module",
+	"sideEffects": false,
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",

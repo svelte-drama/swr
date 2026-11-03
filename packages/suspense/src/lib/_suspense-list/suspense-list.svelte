@@ -23,7 +23,7 @@ function register() {
 
 	const { promise, resolve } = Promise.withResolvers<void>()
 	onDestroy(() => {
-		previous?.then(() => resolve)
+		Promise.resolve(siblings).then(() => resolve())
 	})
 	previous = promise
 
