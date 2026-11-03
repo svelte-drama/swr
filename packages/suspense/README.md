@@ -1,5 +1,7 @@
 # Suspense for Svelte
 
+[![Bundle size](https://deno.bundlejs.com/badge?q=@svelte-drama/suspense&config=%7B%22esbuild%22%3A%7B%22external%22%3A%5B%22svelte%22%2C%22svelte%2F*%22%5D%7D%7D)](https://bundlejs.com/?q=@svelte-drama/suspense&config=%7B%22esbuild%22%3A%7B%22external%22%3A%5B%22svelte%22%2C%22svelte%2F*%22%5D%7D%7D)
+
 `<SuspenseList>` orchestrates the loading of all child `<Suspense>` containers. It guarantees they will load in display order. This is useful to avoid multiple, distracting pop-ins of content or reflow of elements while the user is reading.
 
 ![Visual demonstration of SuspenseList](https://raw.githubusercontent.com/svelte-drama/swr/main/packages/suspense/example.gif)

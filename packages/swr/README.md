@@ -1,5 +1,7 @@
 # @svelte-drama/swr
 
+[![Bundle size](https://deno.bundlejs.com/badge?q=@svelte-drama/swr&config=%7B%22esbuild%22%3A%7B%22external%22%3A%5B%22svelte%22%2C%22svelte%2F*%22%5D%7D%7D)](https://bundlejs.com/?q=@svelte-drama/swr&config=%7B%22esbuild%22%3A%7B%22external%22%3A%5B%22svelte%22%2C%22svelte%2F*%22%5D%7D%7D)
+
 @svelte-drama/swr is a promise based library for fetching and caching data, with first-class support for Svelte's [top level await](https://svelte.dev/docs/svelte/await-expressions).
 
 Notable features:
