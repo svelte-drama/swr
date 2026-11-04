@@ -13,7 +13,7 @@ import PromiseBased from './examples/promise.md'
 
 <Hero
 	title="@svelte-drama/swr"
-	tagline="Promise based data caching built just for Svelte"
+	tagline="Promise based data caching"
 	links={[
 		{ label: 'Get Started', href: '/docs/getting-started', primary: true },
 		{ label: 'View on GitHub', href: 'https://github.com/svelte-drama/swr/tree/main/packages/swr' },
@@ -25,7 +25,7 @@ import PromiseBased from './examples/promise.md'
 </Feature>
 
 <Feature title="Deduplicate Requests" example={Deduplicate}>
-	<p>Requests deduplicated across components, visits, and tabs.</p>
+	<p>Requests are deduplicated across components, visits, and tabs.</p>
 </Feature>
 
 <Feature title="Promise Based" example={PromiseBased}>

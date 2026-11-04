@@ -37,7 +37,7 @@ onMount(() => {
 
 <Hero
 	title="@svelte-drama/suspense"
-	tagline="Put Svelte in Suspense"
+	tagline="Control layout shifts"
 	links={[
 		{
 			label: 'View on GitHub',

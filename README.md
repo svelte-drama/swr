@@ -1,25 +1,17 @@
-# svelte-drama
+# @svelte-drama
 
-Libraries for working with Svelte's [async support](https://svelte.dev/docs/svelte/await-expressions).
+A collection of libraries for managing data fetching, caching, and display for Svelte.
 
-| Package                                     | Description                                                 |
-| ------------------------------------------- | ----------------------------------------------------------- |
-| [@svelte-drama/swr](packages/swr)           | Promise based data fetching and caching, with SSR support   |
-| [@svelte-drama/suspense](packages/suspense) | Coordinate the loading order of `<svelte:boundary>` content |
+## @svelte-drama/suspense
 
-The documentation site lives in [sites/docs](sites/docs).
+Take control of load order and content shift
 
-## Development
+* [Docs](https://svelte-drama.dev/suspense)
+* [GitHub](packages/suspense)
 
-This repository is a [pnpm workspace](https://pnpm.io/workspaces).
+## @svelte-drama/swr
 
-```sh
-pnpm install
-pnpm check  # type-check every project
-pnpm lint   # check formatting
-pnpm test   # run end-to-end tests
-```
+Promise based data caching
 
-## License
-
-[0BSD](LICENSE.md)
+* [Docs](https://svelte-drama.dev/)
+* [GitHub](packages/swr)
