@@ -1,8 +1,7 @@
-<script lang="ts">
-import { browser } from '$app/env'
-import Title from '#components/title.svelte'
+<script module lang="ts">
 import { swr } from '#lib'
 
+// Declared at the module level so that one model serves every SSR request
 const Pokemon = swr({
 	name: 'pokemon',
 	async fetcher(id: number) {
@@ -19,6 +18,12 @@ const Pokemon = swr({
 		}
 	},
 })
+</script>
+
+<script lang="ts">
+import { browser } from '$app/env'
+import Title from '#components/title.svelte'
+
 const Note = swr({
 	name: 'note',
 	fetcher(name: string) {

@@ -4,9 +4,13 @@ import { getKey, reverseKey } from './key.js'
 import { createResource } from './resource.svelte.js'
 import { untrack } from 'svelte'
 import { DB } from './db/index.js'
+import { getRequestContext } from './kit/isomorphic.js'
+import { getOrInsert } from './util/get-or-insert.js'
 import { memoize } from './util/memoize.js'
 import { Requests } from './requests.js'
 import { trackIsOnline } from './online.svelte.js'
+
+type ResourceByKey<T> = Map<Key, Resource<T>>
 
 export function swr<ID = void, T = any>(config: {
 	name: string
@@ -14,7 +18,9 @@ export function swr<ID = void, T = any>(config: {
 	fetcher(id: ID): MaybePromise<T>
 }): Model<ID, T> {
 	const model = config.name as ModelName
-	const resources = new Map<Key, Resource<T>>()
+	// A resource memoizes its promise during SSR, so like cells it must not
+	// outlive the request that created it.
+	const resources = new WeakMap<object, ResourceByKey<T>>()
 
 	// Data coming across the broadcast channel would already be stale
 	// if maxAge === 0.  There's a bunch of other oddities that it's
@@ -25,17 +31,17 @@ export function swr<ID = void, T = any>(config: {
 
 	function getResource(id: ID) {
 		const key = getKey(id)
-		if (!resources.has(key)) {
-			const resource = createResource({
+		const symbol = getRequestContext()
+		const store = getOrInsert(resources, symbol, () => new Map())
+		return getOrInsert(store, key, () => {
+			return createResource({
 				key,
 				model,
 				async fromServer() {
 					return config.fetcher(id)
 				},
 			})
-			resources.set(key, resource)
-		}
-		return resources.get(key)!
+		})
 	}
 
 	return {

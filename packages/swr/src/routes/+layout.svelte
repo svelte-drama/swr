@@ -18,6 +18,9 @@ let { children } = $props()
 			<a href="/post">Post</a>
 		</li>
 		<li>
+			<a href="/raffle">Raffle</a>
+		</li>
+		<li>
 			<a href="/social">Social</a>
 		</li>
 		<li>
