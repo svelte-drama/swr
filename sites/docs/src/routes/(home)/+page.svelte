@@ -9,6 +9,10 @@ import PromiseBased from './examples/promise.md'
 
 <svelte:head>
 	<title>@svelte-drama/swr</title>
+	<meta
+		name="description"
+		content="Promise based data fetching and caching for Svelte, with first-class support for top level await"
+	/>
 </svelte:head>
 
 <Hero

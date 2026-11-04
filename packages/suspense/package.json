@@ -1,7 +1,7 @@
 {
 	"name": "@svelte-drama/suspense",
 	"type": "module",
-	"description": "Put Svelte in Suspense",
+	"description": "Control load order and layout shifts",
 	"license": "0BSD",
 	"homepage": "https://svelte-drama.dev/suspense",
 	"version": "3.0.0",

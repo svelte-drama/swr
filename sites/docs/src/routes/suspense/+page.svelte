@@ -33,11 +33,12 @@ onMount(() => {
 
 <svelte:head>
 	<title>@svelte-drama/suspense</title>
+	<meta name="description" content="Control load order and layout shifts in Svelte" />
 </svelte:head>
 
 <Hero
 	title="@svelte-drama/suspense"
-	tagline="Control layout shifts"
+	tagline="Control load order and layout shifts"
 	links={[
 		{
 			label: 'View on GitHub',

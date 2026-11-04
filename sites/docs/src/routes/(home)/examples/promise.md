@@ -6,8 +6,8 @@ layout: false
 <script>
 import { User } from '#lib'
 let { id } = $props()
-const user = $derived(await User.get(id))
+const data = $derived(await User.get(id))
 </script>
 
-Welcome, {user.name}!
+Welcome, {data.name}!
 ```

@@ -44,14 +44,14 @@ The first request for a given id calls your `fetcher` function and caches the re
 To set a new value:
 
 ```ts
-const data = await yourUpdateFunc()
+const data = await updateFn()
 Model.set(id, data)
 ```
 
 To perform an optimistic update:
 
 ```ts
-Model.update(id, new_data, yourUpdateFunc)
+Model.update(id, new_data, updateFn)
 ```
 
-The value will be updated immediately. However, this is not persisted to the cache or broadcast to other tabs until `yourUpdateFunc` resolves. If `yourUpdateFunc` errors, then the value will automatically be reverted.
+The value will be updated immediately. However, this is not persisted to the cache or broadcast to other tabs until `updateFn` resolves. If `updateFn` errors, then the value will automatically be reverted.

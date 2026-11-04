@@ -73,7 +73,7 @@ Sets data
 
 `Promise<DATA>`
 
-Performs an optimistic update. The updated data will be displayed immediately, but will not be persisted to cache until `fn` resolves. If `fn` errors, the update will be rolled back.
+Performs an optimistic update. The updated data will be displayed immediately, but will not be persisted to cache until `fn` resolves. If `fn` rejects or errors, the update will be rolled back.
 
 ## Resource\<DATA\>
 

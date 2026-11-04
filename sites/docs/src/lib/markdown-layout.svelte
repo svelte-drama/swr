@@ -11,7 +11,7 @@ let { children, title, toc = [] }: Props = $props()
 </script>
 
 <svelte:head>
-	<title>{title}</title>
+	<title>{title} · @svelte-drama/swr</title>
 </svelte:head>
 
 <div class="layout">

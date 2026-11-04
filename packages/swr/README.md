@@ -121,7 +121,7 @@ Returns cached data if available, otherwise performs a new fetch. If the cached 
 
 `Promise<DATA>`
 
-Refetches data, regardless of its staleness
+Refetches data, regardless of its staleness.
 
 #### Model.set(id: ID, data: DATA)
 
@@ -177,7 +177,7 @@ Clears all entries from cache and the local database. This is most helpful when 
 
 ## SSR
 
-SSR requires the use of SvelteKit. Enable SSR by adding this to your `hooks.server.ts` file:
+SSR requires the use of SvelteKit. Enable SSR by adding this to your `src/hooks.server.ts` file:
 
 ```ts
 import { enableSSR } from '@svelte-drama/swr/server'
