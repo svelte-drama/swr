@@ -1,7 +1,7 @@
 {
 	"name": "@svelte-drama/swr",
 	"description": "Promise based data fetching and caching for Svelte, with first-class support for top level await",
-	"version": "5.0.0",
+	"version": "5.0.1",
 	"license": "0BSD",
 	"homepage": "https://svelte-drama.dev",
 	"type": "module",

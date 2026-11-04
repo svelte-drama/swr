@@ -54,7 +54,7 @@ onMount(() => {
 </section>
 
 <Feature title="<svelte:boundary>" example={Normal}>
-	<p>Data is shown as soon as it arrives, regardless of ordering or layout shifts.</p>
+	<p>Data is shown as soon as it arrives, regardless of order.</p>
 	<Demo mode="normal" {promises} />
 </Feature>
 

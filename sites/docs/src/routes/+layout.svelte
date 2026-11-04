@@ -40,7 +40,7 @@ footer {
 	.copyright {
 		font-size: 80%;
 		font-variant-numeric: lining-nums;
-		margin-top: .5em;
+		margin-top: 0.5em;
 	}
 	.organization {
 		font-weight: bold;
