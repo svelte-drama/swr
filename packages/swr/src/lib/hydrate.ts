@@ -15,7 +15,9 @@ export function dehydrate<T>(model: ModelName, key: Key) {
 	}
 }
 
-export function hydrate<T>(model: ModelName, key: Key, fn: () => T) {
-	const cache_key = getCacheKey(model, key)
-	return hydratable(cache_key, fn)
+export async function hydrate<T>(model: ModelName, key: Key, fn: () => Promise<T>) {
+	// Registered after the fetch so that a failure sends nothing to the browser,
+	// which then fetches for itself.
+	const data = await fn()
+	return hydratable(getCacheKey(model, key), () => data)
 }

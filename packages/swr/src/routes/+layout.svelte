@@ -12,6 +12,9 @@ let { children } = $props()
 			<a href="/keys">Keys</a>
 		</li>
 		<li>
+			<a href="/outage">Outage</a>
+		</li>
+		<li>
 			<a href="/pokemon">Pokemon</a>
 		</li>
 		<li>

@@ -87,7 +87,7 @@ export class Cell<T> {
 			this.promise = promise
 		}
 
-		return lock(
+		const result = lock(
 			{
 				model,
 				key,
@@ -123,5 +123,11 @@ export class Cell<T> {
 					})
 			},
 		)
+
+		// Prevent promises from becoming unhandled rejections.
+		promise.catch(() => {})
+		result.catch(() => {})
+
+		return result
 	}
 }
